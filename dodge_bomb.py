@@ -1,5 +1,6 @@
 import os
 import sys
+import random
 import pygame as pg
 
 
@@ -10,12 +11,18 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 def main():
     pg.display.set_caption("逃げろ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))
-    bg_img = pg.image.load("fig/pg_bg.jpg")    
+    bg_img = pg.image.load("fig/pg_bg.jpg")
+    bb_ing = pg.Surface((20, 20))
+    pg.draw.circle(bb_ing, (255, 0, 0), (10, 10), 10)
+    bb_ing.set_colorkey((0, 0, 0))
+    bb_rct = bb_ing.get_rect()
+    bb_rct.center = random.randint(10, 1090), random.randint(10, 640)
     kk_img = pg.transform.rotozoom(pg.image.load("fig/3.png"), 0, 0.9)
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
     clock = pg.time.Clock()
     tmr = 0
+    
     DELTA = {
         pg.K_UP : (0, -5), 
         pg.K_DOWN : (0, +5),
@@ -26,8 +33,8 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: 
                 return
-        screen.blit(bg_img, [0, 0]) 
-
+        screen.blit(bg_img, [0, 0])
+        screen.blit(bb_ing, bb_rct)
         key_lst = pg.key.get_pressed()
         sum_mv = [0, 0]
         # if key_lst[pg.K_UP]:
@@ -45,6 +52,7 @@ def main():
 
         kk_rct.move_ip(sum_mv)
         screen.blit(kk_img, kk_rct)
+        bb_rct.move_ip((5, 5))
         pg.display.update()
         tmr += 1
         clock.tick(50)
