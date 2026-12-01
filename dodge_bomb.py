@@ -66,6 +66,8 @@ def main():
         
         screen.blit(bb_ing, bb_rct)
         pg.display.update()
+        if kk_rct.colliderect(bb_rct):
+            return
         tmr += 1
         clock.tick(50)
 
